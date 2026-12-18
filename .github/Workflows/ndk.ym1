@@ -1,0 +1,13 @@
+name: fetch-ndk
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - run: wget -q https://dl.google.com/android/repository/android-ndk-r29-windows.zip
+      - run: echo "ab3bb30fbb9e6903666d60c55d11e78b04e07472  android-ndk-r29-windows.zip" | sha1sum -c -
+      - run: gh release create ndk-r29 android-ndk-r29-windows.zip --repo ${{ github.repository }} --title ndk-r29
+        env:
+          GH_TOKEN: ${{ github.token }}
